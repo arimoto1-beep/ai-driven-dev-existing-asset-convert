@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Local config
+config.yaml
+*.local.yaml
+
+# Generated outputs
+output/
+report/
+logs/
+temp/
+thumbnails/
+
+# Cache / DB
+*.sqlite
+*.sqlite3
+*.db
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+ffmpeg/

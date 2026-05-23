@@ -1,0 +1,53 @@
+video_extensions:
+  - ".ts"
+  - ".mp4"
+  - ".mkv"
+  - ".m2ts"
+
+hd_filter:
+  min_height: 720
+
+fingerprint:
+  hash_types:
+    - phash
+    - dhash
+  windows:
+    - name: early
+      start_after_seconds: 120
+      window_seconds: 600
+      interval_seconds: 1
+    - name: middle
+      relative_start: 0.45
+      window_seconds: 300
+      interval_seconds: 1
+    - name: late
+      relative_start: 0.75
+      window_seconds: 300
+      interval_seconds: 1
+
+coarse_example:
+  fingerprint:
+    windows:
+      - name: middle_probe
+        relative_start: 0.45
+        window_seconds: 120
+        interval_seconds: 10
+        min_samples: 8
+
+match:
+  phash_distance_threshold: 10
+  dhash_distance_threshold: 12
+  weak_min_continuous_match_seconds: 60
+  medium_min_continuous_match_seconds: 180
+  strong_min_continuous_match_seconds: 300
+  multi_window_strong_min_match_ratio: 0.85
+  multi_window_strong_max_avg_phash_distance: 8.0
+  multi_window_strong_max_avg_dhash_distance: 8.0
+  multi_window_strong_min_continuous_match_seconds: 180
+
+report:
+  max_candidates: 500
+
+tools:
+  ffmpeg_path: "ffmpeg"
+  ffprobe_path: "ffprobe"
