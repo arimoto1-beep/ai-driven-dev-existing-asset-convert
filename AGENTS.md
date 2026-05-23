@@ -269,6 +269,19 @@ AIは、人間の明示指示なしに `src/common/` を作成・更新しては
 
 ---
 
+## 既存資産コンバートのルール
+
+このリポジトリには、コンバート前のPoC資産が `original/` 配下に置かれています。
+
+- AIは `original/` 配下を参照してよい
+- ただし、明示指示なしに `original/` 配下を変更してはいけない
+- 既存資産コンバートの作業方針は [docs/conversion/README.md](docs/conversion/README.md) を参照する
+- コンバート用プロンプトは `prompts_conversion/` 配下を使用する
+- `docs/<target>/_conversion/` 配下は正式仕様ではなく、中間棚卸し用の作業領域である
+- 正式な仕様・設計・テスト観点は、人間確認後に `10_overview.md` や `features/<feature>/20_spec.md` などへ移す
+
+---
+
 ## 保護対象
 
 AIは、明示指示なしに以下を変更しないでください。
